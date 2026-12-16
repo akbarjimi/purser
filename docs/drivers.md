@@ -4,29 +4,30 @@ A driver reads rows from a spreadsheet and returns them to the pipeline. Two
 implementations ship with the package. You can add your own.
 
 ## The contract
+```php
+<?php
 
-    <?php
+declare(strict_types=1);
 
-    declare(strict_types=1);
+namespace Akbarjimi\Purser\Contracts;
 
-    namespace Akbarjimi\Purser\Contracts;
+use Akbarjimi\Purser\DTOs\SheetInfo;
 
-    use Akbarjimi\Purser\DTOs\SheetInfo;
+interface ExcelReaderDriver
+{
+    /**
+     * Read rows from a sheet and dispatch each as a RowData to the handler.
+     *
+     * Implementations MUST invoke $handler->handle(new RowData(...)) for every row.
+     */
+    public function readRows(string $filePath, int $sheetIndex, RowHandler $handler): void;
 
-    interface ExcelReaderDriver
-    {
-        /**
-         * Read rows from a sheet and dispatch each as a RowData to the handler.
-         *
-         * Implementations MUST invoke $handler->handle(new RowData(...)) for every row.
-         */
-        public function readRows(string $filePath, int $sheetIndex, RowHandler $handler): void;
-
-        /**
-         * @return list<SheetInfo>
-         */
-        public function listSheets(string $filePath): array;
-    }
+    /**
+     * @return list<SheetInfo>
+     */
+    public function listSheets(string $filePath): array;
+}
+```
 
 Two implementations exist because the two available packages make different
 engineering trade-offs. The contract hides the difference from the rest of the
@@ -35,8 +36,9 @@ pipeline.
 ## `PhpSpreadsheetDriver` (default)
 
 Uses `maatwebsite/excel`, which wraps `PhpOffice\PhpSpreadsheet`.
-
-    'driver' => 'maatwebsite',
+```php
+'driver' => 'maatwebsite',
+```
 
 ### How it reads
 
@@ -76,8 +78,9 @@ package.
 ## `OpenSpoutDriver`
 
 Uses `openspout/openspout`.
-
-    'driver' => 'openspout',
+```php
+'driver' => 'openspout',
+```
 
 ### How it reads
 
@@ -143,8 +146,9 @@ Set the environment variable or the config value:
     EXCEL_IMPORTER_DRIVER=openspout
 
 Or in `config/purser.php`:
-
-    'driver' => 'openspout',
+```php
+'driver' => 'openspout',
+```
 
 Only one driver is active at a time. If you want to read some sheets with
 PhpSpreadsheet and others with OpenSpout, that requires custom code — the
@@ -153,12 +157,13 @@ pipeline does not support per-sheet driver selection.
 ## Writing a custom driver
 
 Implement `ExcelReaderDriver` and register it in `excel-importer.drivers`:
-
+```php
     'drivers' => [
         'maatwebsite' => PhpSpreadsheetDriver::class,
         'openspout'   => OpenSpoutDriver::class,
         'csv'         => App\Excel\CsvDriver::class,
     ],
+```
 
 Then set `driver` to `csv`.
 
@@ -179,15 +184,16 @@ user — the exception names the composer command they need.
 ## Throwing on missing dependencies
 
 Both shipped drivers guard their entry points:
+```php
+use Akbarjimi\Purser\Exceptions\MissingDriverDependencyException;
 
-    use Akbarjimi\Purser\Exceptions\MissingDriverDependencyException;
-
-    private function ensureInstalled(): void
-    {
-        if (! class_exists(Reader::class)) {
-            throw MissingDriverDependencyException::for('openspout', 'openspout/openspout');
-        }
+private function ensureInstalled(): void
+{
+    if (! class_exists(Reader::class)) {
+        throw MissingDriverDependencyException::for('openspout', 'openspout/openspout');
     }
+}
+```
 
 The exception message includes the install command. Follow this pattern in
 custom drivers.

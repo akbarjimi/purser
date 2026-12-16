@@ -5,6 +5,20 @@ All notable changes to `laravel-excel-importer` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-17
+
+### Fixed
+
+- Restored Laravel package auto-discovery after the v1 rename. The provider
+  now declares `Akbarjimi\\Purser\\PurserServiceProvider`, publishes the
+  renamed config files, and wires the package services and listeners. The
+  previous provider still declared the removed `Akbarjimi\\ExcelImporter`
+  namespace and referenced config files that no longer exist, preventing a
+  clean installation from booting.
+- Corrected the shipped sample sheet mapping to use column letters (`A`, `B`,
+  `C`) emitted by the reader drivers. The previous `A1`, `B1`, and `C1` keys
+  caused mapped values to resolve to `null`.
+
 ## [1.0.0] - 2026-09-20
 
 First stable release.
@@ -68,6 +82,7 @@ First stable release.
 - `memory_reset_peak_usage()` used by `BenchmarkCommand` requires PHP 8.2+.
   Peak memory reported on PHP 8.1 includes framework bootstrap overhead.
 
+[1.0.1]: https://github.com/akbarjimi/excel-importer-pipeline/releases/tag/v1.0.1
 [1.0.0]: https://github.com/akbarjimi/excel-importer-pipeline/releases/tag/v1.0.0
 
 ## [v0.8.0] - 2025-09-06

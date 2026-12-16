@@ -206,6 +206,7 @@ Per-sheet mapping and validation rules live in `config/purser-sheets.php`.
 
 ## Documentation
 
+- [Step-by-step usage](docs/USAGE.md)
 - [Getting started](docs/getting-started.md)
 - [Pipeline overview](docs/pipeline.md)
 - [Writing a handler](docs/handlers.md)
@@ -218,7 +219,7 @@ Per-sheet mapping and validation rules live in `config/purser-sheets.php`.
 
 ## Changelog
 
-See [CHANGELOG](CHANGELOG.md).
+See [CHANGELOG](docs/CHANGELOG.md).
 
 ## Contributing
 

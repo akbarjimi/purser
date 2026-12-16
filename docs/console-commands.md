@@ -3,8 +3,9 @@
 Three artisan commands ship with the package.
 
 ## `excel:status`
-
-    php artisan excel:status {fileId}
+```shell
+php artisan excel:status {fileId}
+```
 
 Prints the full state of an import: file metadata, per-sheet status, chunk
 counts by status, row counts by status, and total error count.
@@ -62,8 +63,9 @@ Exit codes:
 Soft-deleted files are still printed. The `Trashed` row reads `yes`.
 
 ## `excel:retry`
-
-    php artisan excel:retry {fileId}
+```shell
+php artisan excel:retry {fileId}
+```
 
 Re-dispatches failed chunks for a file. See `docs/error-recovery.md` for the
 full workflow.
@@ -91,8 +93,9 @@ Example failure output:
     File [42] status is [completed]. Retry requires [failed].
 
 ## `excel:benchmark`
-
-    php artisan excel:benchmark {--rows=10000} {--driver=} {--disk=local} {--keep}
+```shell
+php artisan excel:benchmark {--rows=10000} {--driver=} {--disk=local} {--keep}
+```
 
 Generates a synthetic `.xlsx` fixture, runs it through the full pipeline, and
 prints phase timings and memory usage. Used to compare drivers or tune
