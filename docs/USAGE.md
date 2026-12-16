@@ -7,7 +7,7 @@ queues to process files.
 ## 1. Install the package and a reader
 
 ```bash
-composer require akbarjimi/purser:^1.0.2
+composer require akbarjimi/purser:^1.0.3
 composer require maatwebsite/excel
 ```
 

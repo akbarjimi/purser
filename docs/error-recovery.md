@@ -45,6 +45,11 @@ or something else in the pipeline misbehaved. Two sub-cases:
 Rows are not deleted when they fail. Both `excel_rows` and `excel_row_errors`
 are retained for the audit trail until you prune them.
 
+When a chunk is retried, Purser does not add another copy of an error with the
+same row, type, field, and message. New or changed errors are still recorded,
+so reports preserve distinct validation findings while avoiding duplicate
+entries caused by replaying the same failed chunk.
+
 ## Reading the failures
 
 `ErrorReportService` exposes three retrieval modes plus a paginated view.

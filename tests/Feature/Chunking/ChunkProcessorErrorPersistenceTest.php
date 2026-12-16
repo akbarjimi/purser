@@ -11,12 +11,13 @@ use Akbarjimi\Purser\Models\ExcelRow;
 use Akbarjimi\Purser\Models\ExcelRowChunk;
 use Akbarjimi\Purser\Models\ExcelSheet;
 use Akbarjimi\Purser\Services\ChunkProcessor;
+use Akbarjimi\Purser\Repositories\ExcelRowChunkRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 
 uses(RefreshDatabase::class);
 
-it('keeps row errors when a later bulk update throws', function () {
+it('keeps row errors without duplicating them when a later chunk retry succeeds', function () {
     config([
         'purser-sheets.Sheet1.mapping' => ['email' => 'A'],
         'purser-sheets.Sheet1.validation' => ['email' => 'required|email'],
@@ -60,6 +61,12 @@ it('keeps row errors when a later bulk update throws', function () {
         } catch (Throwable) {
             // Expected: the poison update aborts the chunk.
         }
+
+        expect($errorRow->fresh()->errors()->count())->toBe(1);
+
+        DB::statement('DROP TRIGGER IF EXISTS fail_poison_update');
+        app(ExcelRowChunkRepository::class)->markAsPending($chunk->id);
+        app(ChunkProcessor::class)->process($chunk->id);
 
         expect($errorRow->fresh()->errors()->count())->toBe(1);
     } finally {

@@ -5,7 +5,16 @@ All notable changes to Purser are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.2] - Unreleased
+## [1.0.3] - 2026-12-17
+
+### Fixed
+
+- Made row error persistence idempotent across chunk retries. Reprocessing a
+  row no longer adds duplicate validation or identical system error records.
+- Added regression coverage that retries a chunk after a later database write
+  fails and confirms the existing row error is retained without duplication.
+
+## [1.0.2] - 2026-12-17
 
 ### Fixed
 

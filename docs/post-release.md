@@ -8,13 +8,13 @@ version.
 
 1. Confirm the reviewed commit is on the intended default branch and the tag
    points to that commit.
-2. Publish the matching GitHub release, for example `v1.0.2`, with the relevant
+2. Publish the matching GitHub release, for example `v1.0.3`, with the relevant
    changelog notes. Do not move or rewrite a tag after publication.
 3. Check Packagist for `akbarjimi/purser` and confirm it exposes version
-   `1.0.2`. If it is missing, check the repository webhook or trigger an
+   `1.0.3`. If it is missing, check the repository webhook or trigger an
    update from Packagist.
 4. In a clean Laravel application, run
-   `composer require akbarjimi/purser:^1.0.2` and confirm Composer resolves the
+   `composer require akbarjimi/purser:^1.0.3` and confirm Composer resolves the
    expected release.
 
 ## Verify a clean installation
@@ -50,7 +50,7 @@ version.
    Composer lock file in the deployment build, and deploy through the normal
    release process.
 3. Check whether the affected release changed schema or persisted data before
-   considering migration rollback. Version 1.0.2 has no schema changes.
+   considering migration rollback. Version 1.0.3 has no schema changes.
 4. Resume workers after checking application health and running a small import.
 5. Review in-flight files and failed jobs. Reconcile any committed handler
    writes before retrying, because queue retries can repeat application work.
