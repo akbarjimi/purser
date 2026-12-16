@@ -146,7 +146,7 @@ implementations ship:
 - `OpenSpoutDriver`. Uses `openspout/openspout`. Streaming reader. Constant
   memory regardless of file size.
 
-Select via `EXCEL_IMPORTER_DRIVER=openspout` or `excel-importer.driver`.
+Select via `PURSER_DRIVER=openspout` or `purser.driver`.
 If the corresponding package is not installed, the driver throws
 `MissingDriverDependencyException` at first use, naming the composer command
 to run.
@@ -216,6 +216,7 @@ Per-sheet mapping and validation rules live in `config/purser-sheets.php`.
 - [Reader drivers](docs/drivers.md)
 - [Console commands](docs/console-commands.md)
 - [Upgrading from v0.x](docs/upgrading.md)
+- [Post-release checklist](docs/post-release.md)
 
 ## Changelog
 

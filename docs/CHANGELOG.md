@@ -1,9 +1,26 @@
 # Changelog
 
-All notable changes to `laravel-excel-importer` are documented in this file.
+All notable changes to Purser are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.2] - Unreleased
+
+### Fixed
+
+- Removed a duplicate `boot()` declaration from `PurserServiceProvider`, which
+  caused PHP to fail loading the provider and prevented Laravel from booting
+  the package.
+- Removed a duplicate `RowExtractionService` binding that used obsolete
+  `excel-importer.*` config keys and overrode the active `purser.*` settings.
+
+### Documentation
+
+- Updated the usage guide to install 1.0.2 and describe the actual
+  `purser` / `purser-sheets` configuration keys.
+- Corrected the reader-driver selection example and added a post-release
+  checklist for publication, installation checks, monitoring, and rollback.
 
 ## [1.0.1] - 2026-12-17
 

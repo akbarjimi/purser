@@ -7,7 +7,7 @@ queues to process files.
 ## 1. Install the package and a reader
 
 ```bash
-composer require akbarjimi/purser:^1.0.1
+composer require akbarjimi/purser:^1.0.2
 composer require maatwebsite/excel
 ```
 
@@ -26,10 +26,10 @@ php artisan vendor:publish --tag=purser-sheets
 php artisan migrate
 ```
 
-This publishes `config/purser.php` and `config/purser-sheets.php`. At runtime,
-the package retains the `excel-importer` and `excel-importer-sheets` config
-keys for compatibility with existing applications. Choose a queue connection
-in `.env`; for example, `QUEUE_CONNECTION=database`, then run
+This publishes `config/purser.php` and `config/purser-sheets.php`. Global
+settings are read from the `purser` config key and sheet definitions from
+`purser-sheets`. Choose a Laravel queue connection in `.env`; for example,
+`QUEUE_CONNECTION=database`, then run
 `php artisan queue:work` in a supervised process.
 
 ## 3. Configure the sheet mapping
